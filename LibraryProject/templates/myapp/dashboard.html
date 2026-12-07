@@ -1,0 +1,81 @@
+
+{% extends 'myapp/base.html' %}
+
+{% block title %}Dashboard - LibraryPro{% endblock %}
+
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to Library Management System</h2>
+
+<p class="subtitle">
+    Manage your books, members and transactions in one place.
+</p>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Books</h3>
+        <h1>{{ total_books }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Categories</h3>
+        <h1>{{ total_categories }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Members</h3>
+        <h1>{{ total_members }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Issued Books</h3>
+        <h1>{{ issued_books }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Overdue Books</h3>
+        <h1>{{ overdue_books }}</h1>
+    </div>
+
+</div>
+
+<div class="table-container">
+
+    <h2>Recently Added Books</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ISBN</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Available Copies</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for book in recent_books %}
+            <tr>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.category.name }}</td>
+                <td>{{ book.available_copies }}</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="5">No books available yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
